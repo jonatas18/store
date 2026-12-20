@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Caixote APK – Buscar</title>
+<meta name="claude:search" content="Tela inicial de busca de uma loja de APKs para Android chamada Caixote APK, no estilo da aba Buscar de uma loja de apps para celular: título grande, campo de busca, lista de sugestões com botão Baixar e blocos coloridos de categorias em grade, com barra de abas embaixo. Tema escuro.">
+<style>
+:root{color-scheme:dark;--bg:#000;--surface:#1c1c1e;--surface2:#2c2c2e;--ink:#f5f5f7;--muted:#98989f;--line:#38383a;--brand:#0a84ff;--hl:rgba(10,132,255,.16);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;background:#000;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.app{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;padding:34px 0 14px}
+h1{margin:0;font-size:clamp(34px,9vw,44px);font-weight:800;letter-spacing:-.02em}
+.avatar{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#ffc21a,#ff5e62);color:#111;font-weight:800;font-size:19px;cursor:pointer}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:14px;padding:0 14px;height:46px;color:var(--muted)}
+.search input{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:17px}
+.search input:focus{outline:none}.search:focus-within{box-shadow:0 0 0 2px var(--brand)}
+.search input::placeholder{color:var(--muted)}
+svg{flex:none}
+.sec{display:flex;align-items:center;gap:6px;margin:34px 0 14px;font-size:clamp(22px,6vw,26px);font-weight:800;letter-spacing:-.01em}
+.sec b{color:var(--muted);font-weight:600}
+.pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 calc(100% - 20px);scroll-snap-align:start;min-width:0}
+.page:only-child{flex-basis:100%}
+.row{display:flex;align-items:center;gap:14px;padding:10px 0;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:76px;right:0;height:1px;background:var(--line)}
+.row.hl{background:var(--hl);border-radius:20px;padding:10px 12px;margin:0 -12px}
+.row.hl+.row::before{display:none}
+.ico{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:15px;color:#fff;font-weight:800;font-size:28px}
+.info{flex:1;min-width:0}
+.info h3{margin:0;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info p{margin:2px 0 0;color:var(--muted);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;margin-top:5px;background:rgba(10,132,255,.35);color:#9cc9ff;font-size:13px;padding:1px 9px;border-radius:6px}
+.get{flex:none;min-width:84px;height:36px;border:0;border-radius:18px;background:var(--surface2);color:var(--brand);font-weight:700;font-size:16px;cursor:pointer;padding:0 16px}
+.hl .get{background:#fff;color:#0a64d6}
+.get.ok{background:transparent;color:#30d158}
+.empty{padding:26px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;height:104px;border:0;border-radius:10px;padding:12px 14px;text-align:left;color:#fff;font-weight:700;font-size:clamp(16px,4.4vw,19px);line-height:1.15;display:flex;align-items:flex-end;cursor:pointer;overflow:hidden}
+.tile span{position:absolute;top:8px;right:12px;line-height:0}
+.tile[aria-pressed="true"]{outline:3px solid #fff;outline-offset:-3px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabs div{display:flex;width:100%;max-width:720px}
+.tab{flex:1;min-width:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:12px;cursor:pointer;padding:2px 0}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--brand);font-weight:600}
+.tile span svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:#f5f5f7;color:#111;padding:11px 18px;border-radius:14px;font-weight:500;font-size:15px;opacity:0;pointer-events:none;transition:.25s;width:max-content;max-width:calc(100% - 32px);z-index:6}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.pages{scroll-behavior:auto}}
+/* Vidro líquido */
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 38% at 12% 6%,rgba(10,132,255,.6),transparent 70%),radial-gradient(48% 34% at 92% 28%,rgba(191,90,242,.5),transparent 70%),radial-gradient(60% 40% at 8% 70%,rgba(255,159,10,.38),transparent 70%),radial-gradient(50% 36% at 96% 92%,rgba(48,209,88,.34),transparent 70%),#05060d}
+.search,.avatar,.get,.tag,.page,.empty,.tabs,.toast{-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+.search,.page,.empty,.tabs,.get{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.35)}
+.search{height:50px;border-radius:26px;color:rgba(255,255,255,.7)}
+.page{border-radius:28px;padding:6px 14px}
+.page:only-child,.page{flex-basis:calc(100% - 20px)}
+.page:only-child{flex-basis:100%}
+.row+.row::before{background:rgba(255,255,255,.14)}
+.row.hl{background:rgba(10,132,255,.3);margin:0 -8px;padding:10px 8px;border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.38)}
+.get{height:34px;border-radius:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(0,0,0,.25);color:#7db8ff}
+.hl .get{background:rgba(255,255,255,.88);color:#0a64d6;border-color:transparent}
+.get.ok{color:#4ae27a}
+.tag{background:rgba(10,132,255,.45);color:#cfe4ff;border:1px solid rgba(255,255,255,.22)}
+.avatar{border:2px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px rgba(0,0,0,.4)}
+.ico{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.15),0 6px 14px rgba(0,0,0,.35)}
+.tile{border-radius:24px;border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -12px 24px rgba(0,0,0,.14),0 10px 24px rgba(0,0,0,.35)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,0) 48%);pointer-events:none}
+.tabs{left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 24px);max-width:540px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:36px;padding:6px}
+.tabs div{max-width:none;gap:2px}
+.tab{padding:7px 0;border-radius:28px}
+.tab[aria-current="page"]{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.toast{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px rgba(0,0,0,.4);bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+@media(max-width:360px){.tabs{width:calc(100% - 16px)}}
+/* Responsividade extra */
+.app{--pl:max(20px,env(safe-area-inset-left,0px));--pr:max(20px,env(safe-area-inset-right,0px))}
+.pages{margin:0 calc(-1 * var(--pr)) 0 calc(-1 * var(--pl));padding:0 var(--pr) 0 var(--pl);scroll-padding-left:var(--pl)}
+@media(min-width:620px){.page,.page:only-child{flex:0 0 calc(50% - 8px)}}
+@media(min-width:900px){
+.app{max-width:1040px}
+.top{padding-top:48px}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible;margin:0;padding:0}
+.page,.page:only-child{flex:none}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{height:124px}
+.sec{margin-top:44px}
+}
+@media(min-width:1280px){.app{max-width:1180px}}
+@media(max-height:480px) and (orientation:landscape){
+.top{padding-top:16px}
+.tabs{padding:3px;border-radius:28px}
+.tab{padding:4px 0;font-size:11px;flex-direction:row;justify-content:center;gap:6px}
+.tab svg{width:20px;height:20px}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{height:88px}
+.app{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:340px){h1{font-size:30px}.sec{margin-top:26px}.tile{height:92px;padding:10px}.tile span svg{width:36px;height:36px}.tab{font-size:10px}}
+@media(hover:hover){.get:hover,.tab:hover{filter:brightness(1.25)}.tile{transition:transform .2s}.tile:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+/* Barra de baixo mais visível */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(150px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.75));pointer-events:none;z-index:4}
+.tabs{background:linear-gradient(135deg,rgba(52,58,92,.78),rgba(18,20,38,.82));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 34px rgba(0,0,0,.6)}
+.tab{color:rgba(255,255,255,.88);font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.tab[aria-current="page"]{color:#6cb4ff;font-weight:700;background:rgba(255,255,255,.2)}
+/* Vertical fluido */
+.info h3,.info p{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.info h3{line-height:1.2}
+.ico{width:clamp(48px,15vw,62px);height:clamp(48px,15vw,62px);font-size:clamp(22px,7vw,28px)}
+.tab{font-size:clamp(10px,2.9vw,12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:619px){
+.row{gap:12px}
+.row+.row::before{left:calc(clamp(48px,15vw,62px) + 12px)}
+.page{padding:4px 12px}
+.get{min-width:72px;height:32px;font-size:15px;padding:0 12px}
+.tile{height:clamp(92px,27vw,118px);font-size:clamp(15px,4.4vw,19px)}
+.tile span svg{width:clamp(34px,10vw,44px);height:clamp(34px,10vw,44px)}
+.tabs{width:calc(100% - 16px)}
+.tab svg{width:clamp(22px,7vw,26px);height:clamp(22px,7vw,26px)}
+}
+@media(max-width:360px){.ico{width:54px;height:54px;font-size:24px}.row+.row::before{left:68px}.get{min-width:72px;padding:0 12px}.tab{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><h1>Buscar</h1></div>
+  <form class="search" role="search" onsubmit="return false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+    <input id="q" type="search" placeholder="Apps, jogos e mais" aria-label="Buscar apps">
+    <svg width="18" height="22" viewBox="0 0 18 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="1" width="8" height="14" rx="4" fill="currentColor"/><path d="M1.5 11a7.5 7.5 0 0015 0M9 19v4"/></svg>
+  </form>
+
+  <h2 class="sec" id="st">Sugestões <b>›</b></h2>
+  <div class="pages" id="pages"></div>
+
+  <h2 class="sec">Explorar <b>›</b></h2>
+  <div class="tiles" id="tiles"></div>
+</main>
+
+<nav class="tabs" aria-label="Seções"><div>
+  <button class="tab" type="button" data-t="Hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6"/></svg>Hoje</button>
+  <button class="tab" type="button" data-t="Jogos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M16 12.5h.01"/></svg>Jogos</button>
+  <button class="tab" type="button" data-t="Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Apps</button>
+  <button class="tab" type="button" data-t="Ferramentas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Ferramentas</button>
+  <button class="tab" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>Buscar</button>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var APPS=[
+{n:"Clima Radar",c:"Ferramentas",d:"Previsão por hora e radar de chuva",k:"#1f6bff"},
+{n:"Notas Rápidas",c:"Produtividade",d:"Anotações com backup local",k:"#1f9d63"},
+{n:"Player Aurora",c:"Foto e vídeo",d:"Música e vídeo sem anúncios",k:"#c0328a"},
+{n:"Mapa Trilhas",c:"Viagem",d:"Mapas offline e trilhas",k:"#d9650f"},
+{n:"Cofre de Senhas",c:"Segurança",d:"Senhas criptografadas no aparelho",k:"#6b3fd4"},
+{n:"Limpa Cache",c:"Ferramentas",d:"Libera espaço e memória",k:"#0e8ba3"},
+{n:"Leitor Páginas",c:"Produtividade",d:"PDF, EPUB e quadrinhos",k:"#b32559"},
+{n:"Jogo da Velha Neon",c:"Jogos",d:"Partidas rápidas com amigos",k:"#e8590c"},
+{n:"Quebra-Blocos Rei",c:"Jogos",d:"Quebra-cabeça de combinar peças",k:"#7048e8"}
+];
+function I(d){return '<svg viewBox="0 0 24 24">'+d+'</svg>'}
+var PD='<path d="M5 20v-8h4v8M10 20V6h4v14M15 20v-5h4v5"/>';
+var TILES=[["Apps mais baixados","Todos","linear-gradient(135deg,#5b8def,#7aa6f2)",I(PD)],["Jogos mais baixados","Jogos","linear-gradient(135deg,#e0975a,#eab27e)",I(PD)],["Ferramentas","Ferramentas","linear-gradient(135deg,#4faa5a,#8fd18a)",I('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>')],["Jogos","Jogos","linear-gradient(135deg,#6e5cf0,#a090f7)",I('<rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4M16 12.5h.01"/>')],["Foto e vídeo","Foto e vídeo","linear-gradient(135deg,#d9a24a,#ecc878)",I('<rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="12" cy="13" r="3"/>')],["Produtividade","Produtividade","linear-gradient(135deg,#6aa0e8,#a5c6f3)",I('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>')],["Segurança","Segurança","linear-gradient(135deg,#8a63d8,#b69cee)",I('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/>')],["Viagem","Viagem","linear-gradient(135deg,#e26d5a,#f2a08f)",I('<path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>')]];
+var cat="Todos",q=document.getElementById("q"),pages=document.getElementById("pages"),tt;
+function say(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2600)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function draw(){
+  var t=q.value.trim().toLowerCase();
+  var l=APPS.filter(function(a){return(cat==="Todos"||a.c===cat)&&(!t||(a.n+" "+a.d+" "+a.c).toLowerCase().indexOf(t)>-1)});
+  document.getElementById("st").innerHTML=(t?"Resultados":cat==="Todos"?"Sugestões":esc(cat))+" <b>›</b>";
+  if(!l.length){pages.innerHTML='<div class="empty">Nenhum app encontrado. Tente outra palavra ou escolha outra categoria.</div>';return}
+  var h="";
+  for(var i=0;i<l.length;i+=3){h+='<div class="page">'+l.slice(i,i+3).map(function(a,j){var first=i===0&&j===0;return '<div class="row'+(first?' hl':'')+'"><div class="ico" style="background:'+a.k+'">'+esc(a.n[0])+'</div><div class="info"><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p>'+(first?'<span class="tag">Verificado</span>':'')+'</div><button class="get" type="button" data-n="'+esc(a.n)+'">Baixar</button></div>'}).join("")+'</div>'}
+  pages.innerHTML=h;pages.scrollLeft=0;
+}
+function drawTiles(){document.getElementById("tiles").innerHTML=TILES.map(function(t){return '<button class="tile" type="button" aria-pressed="'+(cat===t[1]&&t[1]!=="Todos")+'" data-c="'+t[1]+'" style="background:'+t[2]+'"><span aria-hidden="true">'+t[3]+'</span>'+t[0]+'</button>'}).join("")}
+document.getElementById("tiles").addEventListener("click",function(e){var b=e.target.closest(".tile");if(!b)return;cat=(cat===b.dataset.c)?"Todos":b.dataset.c;q.value="";drawTiles();draw();document.getElementById("st").scrollIntoView({behavior:"smooth"})});
+pages.addEventListener("click",function(e){var b=e.target.closest(".get");if(!b)return;b.classList.add("ok");b.textContent="Pronto ✔";say("Prévia: o download de "+b.dataset.n+" será ligado ao arquivo real.")});
+q.addEventListener("input",draw);
+document.querySelectorAll(".tab[data-t]").forEach(function(b){b.addEventListener("click",function(){say("A aba "+b.dataset.t+" chega em breve.")})});
+
+drawTiles();draw();
+</script>
+</body>
+</html>
